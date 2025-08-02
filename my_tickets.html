@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Tickets</title>
+  {% load static %}
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<div class="container">
+  <h2>My Submitted Tickets</h2>
+  <a href="{% url 'create_ticket' %}" class="btn btn-success mb-3">+ New Ticket</a>
+  {% if tickets %}
+    <ul class="list-group">
+      {% for ticket in tickets %}
+        <li class="list-group-item">
+          <strong>{{ ticket.subject }}</strong> - {{ ticket.status|title }}<br>
+          <small>{{ ticket.created_at|date:"d M Y, h:i A" }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No tickets submitted yet.</p>
+  {% endif %}
+</div>
+</body>
+</html>
